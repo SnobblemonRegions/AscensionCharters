@@ -1,6 +1,7 @@
 package com.ascensionlib.charter;
 
 import com.ascensionlib.atlas.AtlasPortals;
+import com.ascensionlib.atlas.BossFights;
 import com.ascensionlib.constellation.ConstellationNet;
 import com.ascensionlib.constellation.StarItems;
 import com.ascensionlib.feature.AscensionFeature;
@@ -13,6 +14,8 @@ import com.ascensionlib.station.CaptureTickets;
 import com.ascensionlib.station.LandmarkCommands;
 import com.ascensionlib.station.Trophies;
 import java.util.UUID;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,6 +25,11 @@ public final class ChartersFeature implements AscensionFeature {
     private static final Logger LOG = LoggerFactory.getLogger("ascensionlib");
 
     @Override public void register() {
+        // the constellation bosses: their rules, bars and forms
+        BossFights.install();
+        Features.addBossRules(BossFights::effects);
+        ServerTickEvents.END_SERVER_TICK.register(BossFights::tick);
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> BossFights.clear());
         ConstellationNet.register();
         // Field Research: the species catalog, raid and Laboratory research, the Bench locks; it also starts the stations and the Atlas.
         FieldResearchRuntime.register();
@@ -39,6 +47,9 @@ public final class ChartersFeature implements AscensionFeature {
         Features.addTestCommand(com.ascensionlib.research.BeaconTestCommand::node);
         Features.addTestCommand(com.ascensionlib.station.StationTestCommand::node);
         Features.addTestCommand(com.ascensionlib.atlas.ExpeditionTestCommand::node);
+
+        Features.addTestCommand(com.ascensionlib.atlas.BossFightCommand::node);
+        Features.addTestCommand(com.ascensionlib.atlas.LegendTestCommand::node);
 
         Features.addBusy(ResearchLocks::reason);
         Features.setWildCatch(CaptureTickets::acquireWithTicket);
