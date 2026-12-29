@@ -75,9 +75,9 @@ public final class Trophies {
             return InteractionResult.SUCCESS;
         });
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> OWED.add(handler.getPlayer().getUUID()));
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
-            OWED.remove(handler.getPlayer().getUUID());
-            TOLD.remove(handler.getPlayer().getUUID());
+        com.ascensionlib.Departures.onLeave((server, player) -> {
+            OWED.remove(player.getUUID());
+            TOLD.remove(player.getUUID());
         });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             OWED.clear();
