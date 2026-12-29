@@ -1,7 +1,7 @@
 package com.ascensionlib.station;
 
 import com.ascensionlib.AscensionApi;
-import com.ascensionlib.chartersmixin.PlayerListSaver;
+import com.ascensionlib.mixin.PlayerListAccessor;
 import com.ascensionlib.net.RateLimit;
 import com.cobbleascend.domain.v1.CurrencyItems;
 import java.util.ArrayList;
@@ -142,7 +142,7 @@ public final class Trophies {
                 return false;
             }
             player.getInventory().add(create(kind, player.getUUID(), player.getGameProfile().getName()));
-            ((PlayerListSaver) player.server.getPlayerList()).ascensionlib$save(player);        // on the disk first, only then no longer owed
+            ((PlayerListAccessor) player.server.getPlayerList()).ascensionlib$save(player);        // on the disk first, only then no longer owed
             store.trophyDelivered(player.getUUID(), trophy);
             TOLD.remove(player.getUUID());
             player.sendSystemMessage(Component.literal("You have the " + kind.title + ". Place it in your base: only you can.").withStyle(ChatFormatting.GOLD));
