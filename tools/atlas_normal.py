@@ -1,5 +1,5 @@
 """The fifteen islands a Normal expedition is made of, one structure file each:
-ascensionlib/src/main/resources/data/ascensionlib/structure/atlas/normal/<name>.nbt. Run `python tools/atlas_normal.py`.
+src/main/resources/data/ascensionlib/structure/atlas/normal/<name>.nbt. Run `python tools/atlas_normal.py`.
 
 Built with atlas_grass.py's Island class and its walk checks, so the same rules hold: every dock and point of interest can be walked to and
 back from, every island has open ground for wild Pokemon, and the camp's south side is the way home. Homely countryside at harvest time under

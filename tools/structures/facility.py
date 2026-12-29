@@ -24,7 +24,7 @@ GY = 3
 CX = 20
 CZ = 17                                  # the atrium's centre
 R = 9                                    # its inner radius
-OUT = pathlib.Path(__file__).resolve().parents[2] / 'ascensionlib/src/main/resources/data/ascensionlib/structure'
+OUT = pathlib.Path(__file__).resolve().parents[2] / 'src/main/resources/data/ascensionlib/structure'
 
 WALL = 'minecraft:smooth_quartz'
 TRIM = 'minecraft:quartz_pillar'

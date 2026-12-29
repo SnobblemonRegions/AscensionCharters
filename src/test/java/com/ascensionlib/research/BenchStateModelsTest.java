@@ -3,18 +3,14 @@ package com.ascensionlib.research;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.ascensionlib.PackArt;
 import com.ascensionlib.wallet.ItemModelOverrides;
-import com.google.gson.JsonParser;
 import java.io.DataInputStream;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 
 /** The placed Bench's state models (BenchDisplays.Lamp) and the pack's files for them agree: numbers, child models, animated textures. */
 class BenchStateModelsTest {
-    private static final Path PACK = Path.of("..", "resourcepack", "assets", "ascensionlib");
-
     @Test
     void eachLampShowsItsOwnModelNumberInOrder() {
         assertEquals(ItemModelOverrides.BENCH_STATES.size(), BenchDisplays.Lamp.values().length);
@@ -25,19 +21,18 @@ class BenchStateModelsTest {
 
     @Test
     void eachStateModelIsAChildOfTheBenchWithItsAnimatedTextures() throws IOException {
-        if (!Files.isDirectory(PACK)) return;                                                   // the pack folder is not part of every checkout
         for (var state : ItemModelOverrides.BENCH_STATES) {
-            var model = JsonParser.parseString(Files.readString(PACK.resolve("models/item/research_bench_" + state + ".json"))).getAsJsonObject();
+            var model = PackArt.json("models/item/research_bench_" + state + ".json");
             assertEquals("ascensionlib:item/research_bench", model.get("parent").getAsString(), state);
             assertEquals(2, model.getAsJsonObject("textures").size(), state + " swaps the screen and the glow");
             for (var texture : model.getAsJsonObject("textures").entrySet()) {
                 var name = texture.getValue().getAsString().substring("ascensionlib:".length());
-                var png = PACK.resolve("textures/" + name + ".png");
+                var png = "textures/" + name + ".png";
                 int[] size = pngSize(png);
-                var mcmeta = Path.of(png + ".mcmeta");
-                if (Files.exists(mcmeta)) {
+                var mcmeta = png + ".mcmeta";
+                if (PackArt.has(mcmeta)) {
                     // a strip of frames: the baked ones are not square, so the .mcmeta says how big each frame is, and the strip is a whole number of them
-                    var animation = JsonParser.parseString(Files.readString(mcmeta)).getAsJsonObject().getAsJsonObject("animation");
+                    var animation = PackArt.json(mcmeta).getAsJsonObject("animation");
                     int frameW = animation.has("width") ? animation.get("width").getAsInt() : size[0];
                     int frameH = animation.has("height") ? animation.get("height").getAsInt() : size[0];
                     assertEquals(size[0], frameW, name + ": the frames fill the strip's width");
@@ -51,9 +46,8 @@ class BenchStateModelsTest {
         }
     }
 
-    private static int[] pngSize(Path png) throws IOException {
-        assertTrue(Files.exists(png), png.toString());
-        try (var in = new DataInputStream(Files.newInputStream(png))) {
+    private static int[] pngSize(String png) throws IOException {
+        try (var in = new DataInputStream(PackArt.open(png))) {
             in.skipNBytes(16);                                                                    // signature, IHDR length and type
             return new int[] {in.readInt(), in.readInt()};
         }

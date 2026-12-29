@@ -1,4 +1,4 @@
-package com.ascensionlib.mixin;
+package com.ascensionlib.chartersmixin;
 
 import com.cobblemon.mod.common.api.battles.model.actor.AIBattleActor;
 import com.cobblemon.mod.common.api.battles.model.ai.BattleAI;

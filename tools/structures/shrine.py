@@ -11,6 +11,7 @@ template is left unset and the world shows through.
 import hashlib
 import json
 import math
+import os
 import pathlib
 import sys
 
@@ -32,7 +33,7 @@ POOL_R = 11.0
 CAVE_R = (19.0, 19.0, 18.0)             # the cavern's half width, height and half depth
 ROCK_R = (26.0, 29.0, 24.0)             # the rock around it
 MOUTH_Z = 44                            # where the canyon meets the cavern
-OUT = pathlib.Path(__file__).resolve().parents[2] / 'ascensionlib/src/main/resources/data/ascensionlib/structure'
+OUT = pathlib.Path(__file__).resolve().parents[2] / 'src/main/resources/data/ascensionlib/structure'
 
 
 def h01(*a):
@@ -568,7 +569,11 @@ def stand_ins(v):
 
 def paint_statue(v, scene):
     """For previews only: the calm Blockbench statue written into the renderer's quarter-block grid."""
-    root = pathlib.Path(__file__).resolve().parents[2]
+    # the statue's art is AscensionLib's: this repo's parent folder, a checkout beside it, or ASCENSIONLIB_DIR
+    here = pathlib.Path(__file__).resolve().parents[2]
+    places = [pathlib.Path(os.environ['ASCENSIONLIB_DIR'])] if 'ASCENSIONLIB_DIR' in os.environ else [here.parent, here.parent / 'AscensionLib']
+    root = next((p for p in places if (p / 'art/blockbench/jirachi_statue.json').exists()), None)
+    if root is None: raise SystemExit('The statue needs an AscensionLib checkout: set ASCENSIONLIB_DIR to it.')
     sys.path.insert(0, str(root / 'tools'))
     import jirachi_art
     model = json.loads((root / 'art/blockbench/jirachi_statue.json').read_text(encoding='utf-8'))

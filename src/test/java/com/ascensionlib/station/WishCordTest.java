@@ -3,17 +3,15 @@ package com.ascensionlib.station;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.google.gson.JsonParser;
+import com.ascensionlib.PackArt;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 
 /** The cord has to end in the statue's hands, and the tags have to hang clear of them. */
 class WishCordTest {
     @Test void theCordEndsInsideBothHandsOfBothPresentingPoses() throws IOException {
         for (String pose : new String[] {"jirachi_statue_present", "jirachi_statue_cheer"}) {
-            var model = JsonParser.parseString(Files.readString(Path.of("../resourcepack/assets/ascensionlib/models/item/" + pose + ".json"))).getAsJsonObject();
+            var model = PackArt.json("models/item/" + pose + ".json");
             for (int side : new int[] {-1, 1}) {
                 double[] end = {8 + side * WishCord.HAND_OUT, WishCord.HAND_UP, 8 + WishCord.HAND_FORWARD};
                 boolean held = false;

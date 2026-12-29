@@ -3,9 +3,8 @@ package com.ascensionlib.atlas;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.ascensionlib.PackArt;
 import com.ascensionlib.wallet.ItemModelOverrides;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
@@ -16,23 +15,19 @@ class AtlasModelsTest {
         assertEquals(ItemModelOverrides.ATLAS_PARTS, names, "a part without a number, or a number without a part");
         for (float yaw : new float[] {0f, 90f})
             assertEquals(parts.size(), parts.stream().mapToInt(p -> p.model(yaw)).distinct().count());
-        Path pack = Path.of("..", "resourcepack", "assets", "ascensionlib", "models", "item");
-        if (!Files.isDirectory(pack)) return;                                    // the pack folder is not part of every checkout
-        for (var name : names) assertTrue(Files.exists(pack.resolve(name + ".json")), name + " has no model; run tools/build_resourcepack.py");
+        for (var name : names) assertTrue(PackArt.has("models/item/" + name + ".json"), name + " has no model; run tools/build_resourcepack.py");
     }
 
     /** A face naming a texture the model does not list is drawn as the magenta "missing" squares, with nothing in any log. */
     @Test void everyFaceNamesATextureThatIsThere() throws Exception {
-        Path pack = Path.of("..", "resourcepack", "assets", "ascensionlib");
-        if (!Files.isDirectory(pack)) return;
         var names = new java.util.ArrayList<>(ItemModelOverrides.ATLAS_PARTS);
         names.add("charting_atlas");
         for (var name : names) {
-            var model = com.google.gson.JsonParser.parseString(Files.readString(pack.resolve("models/item/" + name + ".json"))).getAsJsonObject();
+            var model = PackArt.json("models/item/" + name + ".json");
             var textures = model.getAsJsonObject("textures");
             for (var entry : textures.entrySet()) {
                 var file = entry.getValue().getAsString().replace("ascensionlib:", "textures/") + ".png";
-                assertTrue(Files.exists(pack.resolve(file)), name + ": " + file);
+                assertTrue(PackArt.has(file), name + ": " + file);
             }
             if (model.has("parent")) continue;                                 // a side picture over another part's cubes
             for (var element : model.getAsJsonArray("elements"))

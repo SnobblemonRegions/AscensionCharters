@@ -1,5 +1,5 @@
 """The fifteen islands a Grass expedition is made of, one structure file each:
-ascensionlib/src/main/resources/data/ascensionlib/structure/atlas/grass/<name>.nbt. Run `python tools/atlas_grass.py`.
+src/main/resources/data/ascensionlib/structure/atlas/grass/<name>.nbt. Run `python tools/atlas_grass.py`.
 atlas_fire.py and atlas_water.py build the other two expeditions with this file's Island class, walk checks and writer.
 
 Every island is built round its own centre with a flat landing (a dock) eighteen blocks out on each side, so AtlasExpedition can set them

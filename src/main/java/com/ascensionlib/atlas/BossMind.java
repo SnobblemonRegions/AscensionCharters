@@ -1,6 +1,6 @@
 package com.ascensionlib.atlas;
 
-import com.ascensionlib.mixin.AIBattleActorAccessor;
+import com.ascensionlib.chartersmixin.AIBattleActorAccessor;
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
 import com.cobblemon.mod.common.api.battles.model.actor.AIBattleActor;
 import com.cobblemon.mod.common.api.battles.model.ai.BattleAI;

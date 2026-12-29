@@ -1,4 +1,4 @@
-package com.ascensionlib.mixin;
+package com.ascensionlib.chartersmixin;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;

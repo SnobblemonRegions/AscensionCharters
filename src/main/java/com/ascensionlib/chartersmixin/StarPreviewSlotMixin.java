@@ -1,4 +1,4 @@
-package com.ascensionlib.mixin;
+package com.ascensionlib.chartersmixin;
 
 import com.ascensionlib.constellation.StarCrafting;
 import net.minecraft.world.entity.player.Player;

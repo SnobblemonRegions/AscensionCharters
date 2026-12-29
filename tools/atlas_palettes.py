@@ -1,5 +1,5 @@
 """What the wild isles of each type are made of: a base and three dressings, one for each region of a map, written to
-ascensionlib/src/main/resources/data/ascensionlib/atlas/palettes.json for atlas/IslePalettes. Run `python tools/atlas_palettes.py`.
+src/main/resources/data/ascensionlib/atlas/palettes.json for atlas/IslePalettes. Run `python tools/atlas_palettes.py`.
 
 The rules the islands follow hold here too: nothing that falls, burns or melts, no ores, nothing that holds items; only Fire has lava. Plants must
 be able to stand on every block of `top` (the isle forge sets them nowhere else). A tree is [log, leaf, form]; the forms are IsleForge's: round, tall,
@@ -7,7 +7,7 @@ cap, bare, palm, spike. `spires` are the bands of cliffs, needles and arches."""
 import json
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[1] / 'ascensionlib' / 'src' / 'main' / 'resources' / 'data' / 'ascensionlib' / 'atlas' / 'palettes.json'
+OUT = Path(__file__).resolve().parents[1] / 'src' / 'main' / 'resources' / 'data' / 'ascensionlib' / 'atlas' / 'palettes.json'
 GRASSY = ['short_grass', 'short_grass', 'short_grass', 'fern']
 WOOLS = ['white_wool', 'red_wool', 'yellow_wool']
 

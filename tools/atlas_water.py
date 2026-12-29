@@ -1,5 +1,5 @@
 """The fifteen islands a Water expedition is made of, one structure file each:
-ascensionlib/src/main/resources/data/ascensionlib/structure/atlas/water/<name>.nbt. Run `python tools/atlas_water.py`.
+src/main/resources/data/ascensionlib/structure/atlas/water/<name>.nbt. Run `python tools/atlas_water.py`.
 
 Built with atlas_grass.py's Island class and walk checks, like atlas_fire.py. Water stands in still pools sealed by their own banks (a
 pool's edge is closed by atlas_islands.check), a path across water becomes a boardwalk, and wild Pokemon wait on dry sand. The finale is

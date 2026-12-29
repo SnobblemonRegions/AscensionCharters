@@ -13,7 +13,7 @@ from pathlib import Path
 R = 23                                            # island radius: about 48 blocks across
 ORIGIN, SIZE = (-32, -24, -32), (64, 96, 64)
 DATA_VERSION = 3955                               # Minecraft 1.21.1
-OUT = Path(__file__).resolve().parents[1] / 'ascensionlib' / 'src' / 'main' / 'resources' / 'data' / 'ascensionlib' / 'structure' / 'atlas'
+OUT = Path(__file__).resolve().parents[1] / 'src' / 'main' / 'resources' / 'data' / 'ascensionlib' / 'structure' / 'atlas'
 CROSS = {'short_grass', 'fern', 'poppy', 'dandelion', 'cornflower', 'oxeye_daisy', 'allium', 'azure_bluet', 'pink_tulip', 'dead_bush',
          'brown_mushroom', 'red_mushroom', 'amethyst_cluster', 'cobweb', 'crimson_roots', 'warped_roots', 'crimson_fungus', 'blue_orchid',
          'lily_of_the_valley', 'wither_rose', 'nether_sprouts', 'kelp', 'kelp_plant', 'seagrass', 'tall_seagrass', 'sea_pickle',
