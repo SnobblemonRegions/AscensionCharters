@@ -2,6 +2,8 @@ package com.ascensionlib.charter;
 
 import com.ascensionlib.atlas.AtlasPortals;
 import com.ascensionlib.atlas.BossFights;
+import com.ascensionlib.atlas.Keepers;
+import com.ascensionlib.atlas.TornCharters;
 import com.ascensionlib.constellation.ConstellationNet;
 import com.ascensionlib.constellation.StarItems;
 import com.ascensionlib.feature.AscensionFeature;
@@ -13,10 +15,10 @@ import com.ascensionlib.research.ResearchLocks;
 import com.ascensionlib.station.CaptureTickets;
 import com.ascensionlib.station.LandmarkCommands;
 import com.ascensionlib.station.Trophies;
+import java.util.List;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,7 +35,7 @@ public final class ChartersFeature implements AscensionFeature {
         ConstellationNet.register();
         // Field Research: the species catalog, raid and Laboratory research, the Bench locks; it also starts the stations and the Atlas.
         FieldResearchRuntime.register();
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ConstellationNet.forget(handler.getPlayer().getUUID()));
+        com.ascensionlib.Departures.onLeave((server, player) -> ConstellationNet.forget(player.getUUID()));
 
         // /ascend research [family <species> | drive <species>]: the player's Field Research (docs/FIELD-RESEARCH-DESIGN.md).
         Features.addCommand(ResearchCommands::player);
@@ -62,6 +64,16 @@ public final class ChartersFeature implements AscensionFeature {
             @Override public boolean fullyResearched(UUID player, String speciesId) { return FieldResearchRuntime.fullyResearched(player, speciesId); }
         });
 
+        Features.setSeasonAtlas(new Features.SeasonAtlas() {
+            @Override public String torn(UUID player) { return TornCharters.view(player); }
+
+            @Override public String firstCharter(UUID player) { return AtlasPortals.firstCharterView(player); }
+
+            @Override public List<String> keepersMet(UUID player) { return Keepers.met(player); }
+
+            @Override public void resetTorn(UUID player, int number) { TornCharters.reset(player, number); }
+        });
+
         FeatureEvents.RAID_WON.register(FieldResearchRuntime::raidWon);
         FeatureEvents.LAB_SEARCHED.register(FieldResearchRuntime::labSearched);
         FeatureEvents.PLACE_CHEST_OPENED.register(CharterMaterials::payPlaceChest);
@@ -74,7 +86,7 @@ public final class ChartersFeature implements AscensionFeature {
                 LOG.error("The first Charter of {} could not be paid", player, failure);
             }
             try {
-                AtlasPortals.payCelestialCharter(server, store, encounterId, player);
+                AtlasPortals.payCelestialCharter(server, store, encounterId, size, player);
             } catch (RuntimeException failure) {
                 LOG.error("The Charter meteor {} dropped for {} could not be paid", encounterId, player, failure);
             }

@@ -2,7 +2,7 @@
 
 Each boss has one rule of its own, a change at half health and a last stand. The rules run in the
 simulator (`showdown/ext-ascensionlib-bosses.js`); the server only marks the boss, shows the bar and
-changes its form (`battle/BossFights.java`). Only a wild Pokémon the server marked gets them, never a caught one.
+changes its form (`atlas/BossFights.java`). Only a wild Pokémon the server marked gets them, never a caught one.
 
 | Boss | Rule | Half health | Last stand (25%; Anvilox 30%) |
 |---|---|---|---|
